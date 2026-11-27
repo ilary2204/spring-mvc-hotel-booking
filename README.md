@@ -74,6 +74,13 @@
 The project is built and tested automatically with GitHub Actions on every push and pull request to `main`/`master`.
 See [CICD.md](CICD.md) for a description of the pipeline.
 
+## Docker
+
+The application is containerized with Docker and orchestrated with Docker Compose (app + MySQL).
+The image is published on DockerHub: `ily04/hotel-booking`.
+See [Docker.md](Docker.md) for details.
+
+
 ## Screenshots
 
 tbd
