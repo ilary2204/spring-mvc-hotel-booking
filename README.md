@@ -68,6 +68,12 @@
    
 7. Access the application via your browser at http://localhost:8080/.
 
+
+## CI/CD
+
+The project is built and tested automatically with GitHub Actions on every push and pull request to `main`/`master`.
+See [CICD.md](CICD.md) for a description of the pipeline.
+
 ## Screenshots
 
 tbd
