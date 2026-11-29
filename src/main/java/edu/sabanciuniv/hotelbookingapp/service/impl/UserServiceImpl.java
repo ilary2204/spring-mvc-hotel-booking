@@ -46,7 +46,7 @@ public class UserServiceImpl implements UserService {
     public User saveUser(UserRegistrationDTO registrationDTO) {
         log.info("Attempting to save a new user: {}", registrationDTO.getUsername());
 
-        Optional<User> existingUser = Optional.ofNullable(userRepository.findByUsername(registrationDTO.getUsername()));
+        Optional<User> existingUser = Optional.ofNullable(userRepository.findByUsername(registrationDTO.getUsername().trim()));
         if (existingUser.isPresent()) {
             throw new UsernameAlreadyExistsException("This username is already registered!");
         }
@@ -107,7 +107,7 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findById(userDTO.getId())
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
-        if (usernameExistsAndNotSameUser(userDTO.getUsername(), user.getId())) {
+        if (usernameExistsAndNotSameUser(userDTO.getUsername().trim(), user.getId())) {
             throw new UsernameAlreadyExistsException("This username is already registered!");
         }
 
@@ -123,7 +123,7 @@ public class UserServiceImpl implements UserService {
         User loggedInUser = userRepository.findByUsername(loggedInUsername);
         log.info("Attempting to update logged in user with ID: {}", loggedInUser.getId());
 
-        if (usernameExistsAndNotSameUser(userDTO.getUsername(), loggedInUser.getId())) {
+        if (usernameExistsAndNotSameUser(userDTO.getUsername().trim(), loggedInUser.getId())) {
             throw new UsernameAlreadyExistsException("This username is already registered!");
         }
 
@@ -190,7 +190,7 @@ public class UserServiceImpl implements UserService {
     }
 
     private void setFormattedDataToUser(User user, UserDTO userDTO) {
-        user.setUsername(userDTO.getUsername());
+        user.setUsername(userDTO.getUsername().trim());
         user.setName(formatText(userDTO.getName()));
         user.setLastName(formatText(userDTO.getLastName()));
     }
@@ -198,7 +198,7 @@ public class UserServiceImpl implements UserService {
     // In production applications, prefer logging out the user and requiring re-login over the method below.
     // It updates the authentication context directly, which could be a potential security risk.
     private void updateAuthentication(UserDTO userDTO) {
-        User user = userRepository.findByUsername(userDTO.getUsername());
+        User user = userRepository.findByUsername(userDTO.getUsername().trim());
 
         List<GrantedAuthority> authorities = new ArrayList<>();
         authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().getRoleType().name()));
