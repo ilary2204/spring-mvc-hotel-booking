@@ -149,18 +149,14 @@ class HotelServiceImplSaveTest {
     }
 
     @Test
-    @DisplayName("[POSSIBILE BUG] saveHotel: nome già registrato ma scritto con spazi/minuscole "
-            + "supera il controllo (fatto sul nome grezzo) e viene salvato con lo stesso nome formattato")
-    void saveHotel_whenTakenNameDiffersOnlyByFormatting_currentlySavesDuplicate() {
-        stubLoggedInManager();
-        String rawName = "  hotel Test  ";
-        HotelRegistrationDTO dto = registration(rawName, addressDto(), new ArrayList<>());
+    @DisplayName("saveHotel: nome già registrato ma scritto con spazi/minuscole "
+            + "lancia HotelAlreadyExistsException e non salva nulla")
+    void saveHotel_whenTakenNameDiffersOnlyByFormatting_throwsAndSavesNothing() {
+        when(hotelRepository.findByName(EXISTING_NAME)).thenReturn(Optional.of(TestData.hotel()));
+        HotelRegistrationDTO dto = registration("  hotel Test  ", addressDto(), new ArrayList<>());
 
-        hotelService.saveHotel(dto);
-
-        verify(hotelRepository).findByName(rawName);
-        verify(hotelRepository, never()).findByName(EXISTING_NAME);
-        verify(hotelRepository, times(2)).save(hotelCaptor.capture());
-        assertEquals(EXISTING_NAME, hotelCaptor.getValue().getName());
+        assertThrows(HotelAlreadyExistsException.class, () -> hotelService.saveHotel(dto));
+        verify(hotelRepository, never()).save(any());
+        verifyNoInteractions(addressService, roomService, userService, hotelManagerService);
     }
 }

@@ -9,13 +9,16 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -34,7 +37,7 @@ public class HotelServiceImpl implements HotelService {
     public Hotel saveHotel(HotelRegistrationDTO hotelRegistrationDTO) {
         log.info("Attempting to save a new hotel: {}", hotelRegistrationDTO.toString());
 
-        Optional<Hotel> existingHotel = hotelRepository.findByName(hotelRegistrationDTO.getName());
+        Optional<Hotel> existingHotel = hotelRepository.findByName(formatText(hotelRegistrationDTO.getName()));
         if (existingHotel.isPresent()) {
             throw new HotelAlreadyExistsException("This hotel name is already registered!");
         }
@@ -96,11 +99,12 @@ public class HotelServiceImpl implements HotelService {
         Hotel existingHotel = hotelRepository.findById(hotelDTO.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Hotel not found"));
 
-        if (hotelNameExistsAndNotSameHotel(hotelDTO.getName(), hotelDTO.getId())) {
+        String formattedName = formatText(hotelDTO.getName());
+        if (hotelNameExistsAndNotSameHotel(formattedName, hotelDTO.getId())) {
             throw new HotelAlreadyExistsException("This hotel name is already registered!");
         }
 
-        existingHotel.setName(hotelDTO.getName());
+        existingHotel.setName(formattedName);
 
         Address updatedAddress = addressService.updateAddress(hotelDTO.getAddressDTO());
         existingHotel.setAddress(updatedAddress);
@@ -150,11 +154,14 @@ public class HotelServiceImpl implements HotelService {
         Hotel existingHotel = hotelRepository.findByIdAndHotelManager_Id(hotelDTO.getId(), managerId)
                 .orElseThrow(() -> new EntityNotFoundException("Hotel not found"));
 
-        if (hotelNameExistsAndNotSameHotel(hotelDTO.getName(), hotelDTO.getId())) {
+        verifyRoomsAndAddressBelongToHotel(hotelDTO, existingHotel);
+
+        String formattedName = formatText(hotelDTO.getName());
+        if (hotelNameExistsAndNotSameHotel(formattedName, hotelDTO.getId())) {
             throw new HotelAlreadyExistsException("This hotel name is already registered!");
         }
 
-        existingHotel.setName(hotelDTO.getName());
+        existingHotel.setName(formattedName);
 
         Address updatedAddress = addressService.updateAddress(hotelDTO.getAddressDTO());
         existingHotel.setAddress(updatedAddress);
@@ -200,6 +207,27 @@ public class HotelServiceImpl implements HotelService {
     private boolean hotelNameExistsAndNotSameHotel(String name, Long hotelId) {
         Optional<Hotel> existingHotelWithSameName = hotelRepository.findByName(name);
         return existingHotelWithSameName.isPresent() && !existingHotelWithSameName.get().getId().equals(hotelId);
+    }
+
+    /**
+     * Impedisce a un manager di modificare stanze o indirizzi di altri hotel
+     * inviando id manomessi nel form.
+     */
+    private void verifyRoomsAndAddressBelongToHotel(HotelDTO hotelDTO, Hotel hotel) {
+        Set<Long> ownRoomIds = hotel.getRooms().stream()
+                .map(Room::getId)
+                .collect(Collectors.toSet());
+        boolean allRoomsOwned = hotelDTO.getRoomDTOs().stream()
+                .allMatch(roomDTO -> roomDTO.getId() != null && ownRoomIds.contains(roomDTO.getId()));
+        if (!allRoomsOwned) {
+            throw new AccessDeniedException("Room does not belong to this hotel");
+        }
+
+        AddressDTO addressDTO = hotelDTO.getAddressDTO();
+        Address ownAddress = hotel.getAddress();
+        if (addressDTO == null || ownAddress == null || !Objects.equals(addressDTO.getId(), ownAddress.getId())) {
+            throw new AccessDeniedException("Address does not belong to this hotel");
+        }
     }
 
     private String formatText(String text) {

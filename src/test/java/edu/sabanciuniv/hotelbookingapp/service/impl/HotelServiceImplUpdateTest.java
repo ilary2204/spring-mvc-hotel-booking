@@ -89,4 +89,21 @@ class HotelServiceImplUpdateTest {
         verify(hotelRepository, never()).save(any());
         verifyNoInteractions(addressService, roomService);
     }
+
+    @Test
+    @DisplayName("updateHotel: nome già usato da un altro hotel ma scritto con spazi "
+            + "lancia HotelAlreadyExistsException e non salva nulla")
+    void updateHotel_whenTakenNameHasSurroundingSpaces_throwsAndSavesNothing() {
+        Hotel existing = TestData.hotel();
+        existing.setName("Hotel Originale");
+        Hotel other = Hotel.builder().id(OTHER_HOTEL_ID).name("Hotel Test").build();
+        when(hotelRepository.findById(TestData.HOTEL_ID)).thenReturn(Optional.of(existing));
+        when(hotelRepository.findByName("Hotel Test")).thenReturn(Optional.of(other));
+        HotelDTO dto = update(TestData.HOTEL_ID, " Hotel Test ");
+
+        assertThrows(HotelAlreadyExistsException.class, () -> hotelService.updateHotel(dto));
+        assertEquals("Hotel Originale", existing.getName());
+        verify(hotelRepository, never()).save(any());
+        verifyNoInteractions(addressService, roomService);
+    }
 }
