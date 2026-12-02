@@ -80,6 +80,16 @@ The application is containerized with Docker and orchestrated with Docker Compos
 The image is published on DockerHub: `ily04/hotel-booking`.
 See [Docker.md](Docker.md) for details.
 
+## Testing
+
+The core business logic (booking, availability, hotel search, users, hotels, payments
+and card validation) is covered by 80 unit tests written with JUnit 5 and Mockito.
+Repositories are mocked, so the tests run without a database, and they follow the
+FIRST principles. Tests run automatically in the CI pipeline, and the Surefire reports
+are uploaded as a build artifact.
+See [testing.md](testing.md) for the full testing strategy, the bugs found and fixed
+with TDD, and the known limitations.
+
 
 ## Screenshots
 
