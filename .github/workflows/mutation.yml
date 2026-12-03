@@ -1,0 +1,42 @@
+name: Mutation Testing
+
+# Parte a mano, oppure dopo un push su main che modifica il codice sorgente
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'pom.xml'
+
+permissions:
+  contents: read
+
+jobs:
+  pitest:
+    name: PiTest mutation coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      # Fallisce se la mutation score scende sotto l'80% (quality gate nel pom.xml)
+      - name: Run PiTest with quality gates
+        run: ./mvnw -B test-compile org.pitest:pitest-maven:mutationCoverage
+
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pit-report-${{ github.sha }}
+          path: target/pit-reports/
+          retention-days: 14

@@ -6,8 +6,10 @@ on:
   pull_request:
     branches: [ main, master ]
 
+# Minimo privilegio: lettura del codice + scrittura dei "check" (report dei test)
 permissions:
   contents: read
+  checks: write
 
 jobs:
   build-and-test:
@@ -45,7 +47,8 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build and run tests
+      # Test + report JaCoCo + quality gate JaCoCo (fallisce sotto le soglie)
+      - name: Build, test and coverage quality gate
         run: ./mvnw -B clean verify
 
       - name: Upload test reports
@@ -55,6 +58,32 @@ jobs:
           name: test-reports-${{ github.sha }}
           path: target/surefire-reports/
           retention-days: 7
+
+      - name: Generate test report
+        uses: dorny/test-reporter@v2
+        if: success() || failure()
+        with:
+          name: Maven Test Results
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
+          fail-on-error: false
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        if: success() || failure()
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./target/site/jacoco/jacoco.xml
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/test-results-action@v1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./target/surefire-reports/TEST-*.xml
 
       - name: Upload JAR artifact
         if: success()
