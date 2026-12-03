@@ -184,6 +184,39 @@
                 </executions>
             </plugin>
 
+
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.30.2</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>1.2.3</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <targetClasses>
+                        <param>edu.sabanciuniv.hotelbookingapp.service.impl.*</param>
+                        <param>edu.sabanciuniv.hotelbookingapp.validation.*</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>edu.sabanciuniv.hotelbookingapp.service.impl.*</param>
+                        <param>edu.sabanciuniv.hotelbookingapp.validation.*</param>
+                    </targetTests>
+                    <mutationThreshold>80</mutationThreshold>
+                    <coverageThreshold>80</coverageThreshold>
+                    <timeoutConstant>5000</timeoutConstant>
+                    <timeoutFactor>1.5</timeoutFactor>
+                    <threads>4</threads>
+                    <outputFormats>
+                        <outputFormat>HTML</outputFormat>
+                        <outputFormat>XML</outputFormat>
+                    </outputFormats>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
 

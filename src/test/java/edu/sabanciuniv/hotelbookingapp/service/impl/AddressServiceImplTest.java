@@ -114,14 +114,14 @@ class AddressServiceImplTest {
         Address existing = TestData.address("Berlin");
         when(addressRepository.findById(ADDRESS_ID)).thenReturn(Optional.of(existing));
         when(addressRepository.save(existing)).thenReturn(existing);
-        AddressDTO dto = addressDto(ADDRESS_ID, " corso italia 5", "milan ", " italy");
+        AddressDTO dto = addressDto(ADDRESS_ID, " corso italia 5", "milan ", " france");
 
         Address result = addressService.updateAddress(dto);
 
         assertSame(existing, result);
         assertEquals("Corso italia 5", existing.getAddressLine());
         assertEquals("Milan", existing.getCity());
-        assertEquals("Italy", existing.getCountry());
+        assertEquals("France", existing.getCountry());
         verify(addressRepository).save(existing);
     }
 

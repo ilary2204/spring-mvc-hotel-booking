@@ -120,6 +120,18 @@ class UserServiceImplSaveTest {
     }
 
     @Test
+    @DisplayName("saveUser: restituisce l'utente salvato dal repository")
+    void saveUser_returnsSavedUser() {
+        User saved = TestData.user();
+        when(userRepository.save(any(User.class))).thenReturn(saved);
+        UserRegistrationDTO dto = registration(USERNAME, "Mario", "Rossi", RoleType.CUSTOMER);
+
+        User result = userService.saveUser(dto);
+
+        assertSame(saved, result);
+    }
+
+    @Test
     @DisplayName("saveUser: ruolo CUSTOMER salva un Customer collegato all'utente e nessun HotelManager")
     void saveUser_whenCustomer_savesLinkedCustomer() {
         UserRegistrationDTO dto = registration(USERNAME, "Mario", "Rossi", RoleType.CUSTOMER);

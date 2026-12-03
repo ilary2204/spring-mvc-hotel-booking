@@ -137,6 +137,21 @@ class UserServiceImplUpdateTest {
         assertEquals("altro@test.com", captor.getValue().getUsername());
     }
 
+    @Test
+    @DisplayName("updateUser: nome e cognome diversi da quelli attuali vengono sostituiti (trim + maiuscola)")
+    void updateUser_whenNamesChange_replacesNameAndLastName() {
+        User user = TestData.user();
+        when(userRepository.findById(TestData.USER_ID)).thenReturn(Optional.of(user));
+        UserDTO dto = update(TestData.USER_ID, user.getUsername());
+        dto.setName("  luigi ");
+        dto.setLastName(" verdi  ");
+
+        userService.updateUser(dto);
+
+        assertEquals("Luigi", user.getName());
+        assertEquals("Verdi", user.getLastName());
+    }
+
     // ---------- updateLoggedInUser (legge e aggiorna SecurityContextHolder) ----------
 
     @Test

@@ -108,6 +108,21 @@ class HotelServiceImplUpdateEdgeCaseTest {
     }
 
     @Test
+    @DisplayName("updateHotel: nome nuovo e libero sostituisce quello attuale (trim + maiuscola)")
+    void updateHotel_whenNewNameFree_renamesHotel() {
+        Hotel hotel = managedHotel();
+        HotelDTO dto = update("  hotel rinnovato ", ownAddress(), new ArrayList<>());
+        when(hotelRepository.findById(TestData.HOTEL_ID)).thenReturn(Optional.of(hotel));
+        when(hotelRepository.findByName("Hotel rinnovato")).thenReturn(Optional.empty());
+
+        HotelDTO result = hotelService.updateHotel(dto);
+
+        assertEquals("Hotel rinnovato", hotel.getName());
+        assertEquals("Hotel rinnovato", result.getName());
+        verify(hotelRepository).save(hotel);
+    }
+
+    @Test
     @DisplayName("updateHotelByManagerId: nome già usato da un altro hotel lancia HotelAlreadyExistsException "
             + "e non salva nulla")
     void updateHotelByManagerId_whenNameUsedByOtherHotel_throwsAndSavesNothing() {

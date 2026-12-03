@@ -1,7 +1,9 @@
 package edu.sabanciuniv.hotelbookingapp.service.impl;
 
+import edu.sabanciuniv.hotelbookingapp.model.Address;
 import edu.sabanciuniv.hotelbookingapp.model.Hotel;
 import edu.sabanciuniv.hotelbookingapp.model.HotelManager;
+import edu.sabanciuniv.hotelbookingapp.model.dto.AddressDTO;
 import edu.sabanciuniv.hotelbookingapp.model.dto.HotelDTO;
 import edu.sabanciuniv.hotelbookingapp.repository.HotelRepository;
 import edu.sabanciuniv.hotelbookingapp.service.AddressService;
@@ -17,6 +19,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -113,6 +116,24 @@ class HotelServiceImplManagerQueryTest {
 
         assertThrows(EntityNotFoundException.class,
                 () -> hotelService.findHotelByIdAndManagerId(TestData.HOTEL_ID, MANAGER_ID));
+    }
+
+    @Test
+    @DisplayName("updateHotelByManagerId: l'hotel riceve l'indirizzo aggiornato e viene restituito come DTO")
+    void updateHotelByManagerId_whenOwned_setsUpdatedAddressAndReturnsDto() {
+        Hotel hotel = managedHotel(TestData.HOTEL_ID, "Hotel Test");
+        Address updatedAddress = TestData.address("Munich");
+        AddressDTO addressDTO = AddressDTO.builder().id(hotel.getAddress().getId()).city("Munich").build();
+        HotelDTO dto = HotelDTO.builder().id(TestData.HOTEL_ID).name("Hotel Test").addressDTO(addressDTO)
+                .roomDTOs(new ArrayList<>()).build();
+        when(hotelRepository.findByIdAndHotelManager_Id(TestData.HOTEL_ID, MANAGER_ID)).thenReturn(Optional.of(hotel));
+        when(addressService.updateAddress(addressDTO)).thenReturn(updatedAddress);
+
+        HotelDTO result = hotelService.updateHotelByManagerId(dto, MANAGER_ID);
+
+        assertSame(updatedAddress, hotel.getAddress());
+        assertEquals(TestData.HOTEL_ID, result.getId());
+        assertEquals("Hotel Test", result.getName());
     }
 
     @Test

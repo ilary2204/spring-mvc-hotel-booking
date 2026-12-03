@@ -88,6 +88,21 @@ class HotelSearchServiceImplMappingTest {
     }
 
     @Test
+    @DisplayName("mapHotelToHotelAvailabilityDto: le doppie non vengono contate tra le singole "
+            + "anche se hanno più disponibilità")
+    void map_whenDoublesMoreAvailable_singlesIgnoreDoubles() {
+        LocalDate in = TestData.checkin();
+        LocalDate out = TestData.checkout(2);
+        when(availabilityService.getMinAvailableRooms(TestData.SINGLE_ROOM_ID, in, out)).thenReturn(1);
+        when(availabilityService.getMinAvailableRooms(TestData.DOUBLE_ROOM_ID, in, out)).thenReturn(3);
+
+        HotelAvailabilityDTO dto = hotelSearchService.mapHotelToHotelAvailabilityDto(hotel, in, out);
+
+        assertEquals(1, dto.getMaxAvailableSingleRooms());
+        assertEquals(3, dto.getMaxAvailableDoubleRooms());
+    }
+
+    @Test
     @DisplayName("mapHotelToHotelAvailabilityDto: hotel senza stanze doppie ha 0 doppie disponibili")
     void map_whenHotelHasNoDoubleRooms_returnsZeroDoubles() {
         LocalDate in = TestData.checkin();

@@ -22,6 +22,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -108,6 +109,20 @@ class UserServiceImplResetPasswordTest {
 
         verify(userRepository).save(captor.capture());
         assertEquals(NEW_ENCODED_PASSWORD, captor.getValue().getPassword());
+    }
+
+    @Test
+    @DisplayName("resetPassword: restituisce l'utente salvato dal repository")
+    void resetPassword_returnsSavedUser() {
+        User user = TestData.user();
+        User saved = TestData.user();
+        when(userRepository.findByUsername(USERNAME)).thenReturn(user);
+        when(passwordEncoder.matches(OLD_PASSWORD, STORED_PASSWORD)).thenReturn(true);
+        when(userRepository.save(user)).thenReturn(saved);
+
+        User result = userService.resetPassword(reset(OLD_PASSWORD));
+
+        assertSame(saved, result);
     }
 
     @Test
