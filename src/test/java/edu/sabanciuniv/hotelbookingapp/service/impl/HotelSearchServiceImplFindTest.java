@@ -158,4 +158,20 @@ class HotelSearchServiceImplFindTest {
         assertThrows(EntityNotFoundException.class,
                 () -> hotelSearchService.findAvailableHotelById(99L, in, out));
     }
+
+    @Test
+    @DisplayName("findAvailableHotelById: hotel esistente restituito con le camere disponibili nel periodo")
+    void findById_whenHotelFound_returnsAvailabilityDto() {
+        LocalDate in = TestData.checkin();
+        LocalDate out = TestData.checkout(2);
+        when(hotelRepository.findById(TestData.HOTEL_ID)).thenReturn(Optional.of(TestData.hotel()));
+        when(availabilityService.getMinAvailableRooms(TestData.SINGLE_ROOM_ID, in, out)).thenReturn(2);
+        when(availabilityService.getMinAvailableRooms(TestData.DOUBLE_ROOM_ID, in, out)).thenReturn(1);
+
+        HotelAvailabilityDTO dto = hotelSearchService.findAvailableHotelById(TestData.HOTEL_ID, in, out);
+
+        assertEquals(TestData.HOTEL_ID, dto.getId());
+        assertEquals(2, dto.getMaxAvailableSingleRooms());
+        assertEquals(1, dto.getMaxAvailableDoubleRooms());
+    }
 }

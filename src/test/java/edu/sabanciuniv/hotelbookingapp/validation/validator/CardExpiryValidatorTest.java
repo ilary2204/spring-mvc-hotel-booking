@@ -55,6 +55,17 @@ class CardExpiryValidatorTest {
         assertTrue(validator.isValid(format(YearMonth.now().plusYears(5)), null));
     }
 
+    @Test
+    @DisplayName("initialize non altera il comportamento: dopo l'inizializzazione valida come prima")
+    void initializeKeepsValidationBehaviour() {
+        YearMonth now = YearMonth.now();
+
+        validator.initialize(null);
+
+        assertTrue(validator.isValid(format(now), null));
+        assertFalse(validator.isValid(format(now.minusMonths(1)), null));
+    }
+
     @ParameterizedTest(name = "Valore nullo o vuoto [{0}] non è valido")
     @NullAndEmptySource
     void nullOrEmptyIsInvalid(String value) {
