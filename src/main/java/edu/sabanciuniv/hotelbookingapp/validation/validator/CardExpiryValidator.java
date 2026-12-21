@@ -1,5 +1,6 @@
 package edu.sabanciuniv.hotelbookingapp.validation.validator;
 
+import edu.sabanciuniv.hotelbookingapp.rules.CardExpiryRules;
 import edu.sabanciuniv.hotelbookingapp.validation.annotation.CardExpiry;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
@@ -23,10 +24,8 @@ public class CardExpiryValidator implements ConstraintValidator<CardExpiry, Stri
             int month = Integer.parseInt(parts[0]);
             int year = 2000 + Integer.parseInt(parts[1]); // Assuming 21st century
 
-            YearMonth cardExpiry = YearMonth.of(year, month);
             YearMonth currentMonth = YearMonth.now();
-
-            return cardExpiry.isAfter(currentMonth) || cardExpiry.equals(currentMonth);
+            return CardExpiryRules.isNotExpired(year, month, currentMonth.getYear(), currentMonth.getMonthValue());
         } catch (NumberFormatException | DateTimeException e) {
             return false;
         }

@@ -7,6 +7,7 @@ import edu.sabanciuniv.hotelbookingapp.model.dto.HotelAvailabilityDTO;
 import edu.sabanciuniv.hotelbookingapp.model.dto.RoomDTO;
 import edu.sabanciuniv.hotelbookingapp.repository.HotelRepository;
 import edu.sabanciuniv.hotelbookingapp.service.*;
+import edu.sabanciuniv.hotelbookingapp.rules.StayRules;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -112,12 +113,7 @@ public class HotelSearchServiceImpl implements HotelSearchService {
     }
 
     private void validateCheckinAndCheckoutDates(LocalDate checkinDate, LocalDate checkoutDate) {
-        if (checkinDate.isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException("Check-in date cannot be in the past");
-        }
-        if (checkoutDate.isBefore(checkinDate.plusDays(1))) {
-            throw new IllegalArgumentException("Check-out date must be after check-in date");
-        }
+        StayRules.validateStay(LocalDate.now().toEpochDay(), checkinDate.toEpochDay(), checkoutDate.toEpochDay());
     }
 
 }

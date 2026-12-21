@@ -10,8 +10,6 @@ import java.util.Objects;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Availability {
 
     @Id
@@ -32,7 +30,50 @@ public class Availability {
     private Room room;
 
     @Column(nullable = false)
-    private int availableRooms;
+    private /*@ spec_public @*/ int availableRooms;
+
+    /** Invariante di classe: le camere disponibili salvate non sono mai negative (niente overbooking). */
+    //@ public invariant availableRooms >= 0;
+
+    /**
+     * Costruttore usato dal builder. Scritto a mano (non generato da Lombok)
+     * perché ESC ha mostrato che quello generato poteva violare l'invariante.
+     */
+    /*@ public normal_behavior
+      @   requires availableRooms >= 0;
+      @   ensures this.availableRooms == availableRooms;
+      @ also public exceptional_behavior
+      @   requires availableRooms < 0;
+      @   signals_only IllegalArgumentException;
+      @*/
+    @Builder
+    public Availability(Long id, Hotel hotel, LocalDate date, Room room, int availableRooms) {
+        if (availableRooms < 0) {
+            throw new IllegalArgumentException("Available rooms cannot be negative");
+        }
+        this.id = id;
+        this.hotel = hotel;
+        this.date = date;
+        this.room = room;
+        this.availableRooms = availableRooms;
+    }
+
+    /** Setter scritto a mano per lo stesso motivo: Lombok non lo genera se esiste già. */
+    /*@ public normal_behavior
+      @   requires availableRooms >= 0;
+      @   assignable this.availableRooms;
+      @   ensures this.availableRooms == availableRooms;
+      @ also public exceptional_behavior
+      @   requires availableRooms < 0;
+      @   assignable \nothing;
+      @   signals_only IllegalArgumentException;
+      @*/
+    public void setAvailableRooms(int availableRooms) {
+        if (availableRooms < 0) {
+            throw new IllegalArgumentException("Available rooms cannot be negative");
+        }
+        this.availableRooms = availableRooms;
+    }
 
     @Override
     public String toString() {

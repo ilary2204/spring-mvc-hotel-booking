@@ -6,6 +6,7 @@ import edu.sabanciuniv.hotelbookingapp.model.Room;
 import edu.sabanciuniv.hotelbookingapp.model.dto.RoomSelectionDTO;
 import edu.sabanciuniv.hotelbookingapp.model.enums.RoomType;
 import edu.sabanciuniv.hotelbookingapp.repository.AvailabilityRepository;
+import edu.sabanciuniv.hotelbookingapp.rules.RoomStock;
 import edu.sabanciuniv.hotelbookingapp.service.AvailabilityService;
 import edu.sabanciuniv.hotelbookingapp.service.HotelService;
 import edu.sabanciuniv.hotelbookingapp.service.RoomService;
@@ -70,12 +71,13 @@ public class AvailabilityServiceImpl implements AvailabilityService {
                                 .availableRooms(room.getRoomCount())
                                 .build());
 
-                // Reduce the available rooms by the selected count
-                int updatedAvailableRooms = availability.getAvailableRooms() - selectedCount;
-                if (updatedAvailableRooms < 0) {
+                // Reduce the available rooms by the selected count (no overbooking: see RoomStock)
+                RoomStock stock = new RoomStock(availability.getAvailableRooms());
+                if (!stock.canReserve(selectedCount)) {
                     throw new IllegalArgumentException("Selected rooms exceed available rooms for date: " + currentDate);
                 }
-                availability.setAvailableRooms(updatedAvailableRooms);
+                stock.reserve(selectedCount);
+                availability.setAvailableRooms(stock.getAvailable());
 
                 availabilityRepository.save(availability);
             }

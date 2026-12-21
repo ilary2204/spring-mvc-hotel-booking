@@ -158,6 +158,7 @@
                                     <includes>
                                         <include>edu.sabanciuniv.hotelbookingapp.service.impl</include>
                                         <include>edu.sabanciuniv.hotelbookingapp.validation.validator</include>
+                                        <include>edu.sabanciuniv.hotelbookingapp.rules</include>
                                     </includes>
                                     <limits>
                                         <limit>
@@ -200,10 +201,12 @@
                     <targetClasses>
                         <param>edu.sabanciuniv.hotelbookingapp.service.impl.*</param>
                         <param>edu.sabanciuniv.hotelbookingapp.validation.*</param>
+                        <param>edu.sabanciuniv.hotelbookingapp.rules.*</param>
                     </targetClasses>
                     <targetTests>
                         <param>edu.sabanciuniv.hotelbookingapp.service.impl.*</param>
                         <param>edu.sabanciuniv.hotelbookingapp.validation.*</param>
+                        <param>edu.sabanciuniv.hotelbookingapp.rules.*</param>
                     </targetTests>
                     <mutationThreshold>80</mutationThreshold>
                     <coverageThreshold>80</coverageThreshold>

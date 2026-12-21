@@ -88,7 +88,7 @@ See [Docker.md](Docker.md) for details.
 ## Testing
  
 The core business logic (booking, availability, hotel search, users, hotels, payments
-and card validation) is covered by 144 unit tests written with JUnit 5 and Mockito.
+and card validation) is covered by 166 unit tests written with JUnit 5 and Mockito.
 Repositories are mocked, so the tests run without a database, and they follow the
 FIRST principles. Tests run automatically in the CI pipeline, and the Surefire reports
 are uploaded as a build artifact.
@@ -104,7 +104,15 @@ Mutation testing is performed with PiTest in a separate workflow, with an 80% mu
  
 - [coverage.md](coverage.md): 99.6% line coverage on `service.impl`, 57.86% on the whole project
 - [mutation.md](mutation.md): 169/171 mutants killed, mutation score 99%, test strength 100%
- 
+
+## Formal Verification (JML + OpenJML)
+
+Business rules (stay dates, card expiry, room availability) are specified with JML
+preconditions, postconditions and class invariants, and verified with OpenJML:
+statically with ESC and at runtime with RAC. ESC also found a real defect in the
+Lombok-generated constructor of `Availability`, which has been fixed.
+See [verification.md](verification.md) for setup, results and lessons learned.
+
 ## Screenshots
  
 tbd

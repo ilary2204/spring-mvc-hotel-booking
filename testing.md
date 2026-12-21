@@ -1,6 +1,6 @@
 # Strategia di test
 
-L'applicazione HotelBookingApp (UI: *Camel Travel*) ha **144 test unitari** scritti con **JUnit 5** e **Mockito**, eseguiti a ogni push dalla pipeline CI: 80 del Lab 3 (descritti qui) e 64 aggiunti nel Lab 4.
+L'applicazione HotelBookingApp (UI: *Camel Travel*) ha **166 test unitari** scritti con **JUnit 5** e **Mockito**, eseguiti a ogni push dalla pipeline CI: 80 del Lab 3 (descritti qui) e 64 aggiunti nel Lab 4 e 22 nel Lab 5 (vedi [verification.md](verification.md)).
 
 ## Strumenti e versioni
 

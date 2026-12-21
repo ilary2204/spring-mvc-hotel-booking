@@ -7,6 +7,7 @@ import edu.sabanciuniv.hotelbookingapp.model.dto.BookingInitiationDTO;
 import edu.sabanciuniv.hotelbookingapp.model.dto.RoomSelectionDTO;
 import edu.sabanciuniv.hotelbookingapp.repository.BookingRepository;
 import edu.sabanciuniv.hotelbookingapp.service.*;
+import edu.sabanciuniv.hotelbookingapp.rules.StayRules;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -106,12 +107,7 @@ public class BookingServiceImpl implements BookingService {
     }
 
     private void validateBookingDates(LocalDate checkinDate, LocalDate checkoutDate) {
-        if (checkinDate.isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException("Check-in date cannot be in the past");
-        }
-        if (checkoutDate.isBefore(checkinDate.plusDays(1))) {
-            throw new IllegalArgumentException("Check-out date must be after check-in date");
-        }
+        StayRules.validateStay(LocalDate.now().toEpochDay(), checkinDate.toEpochDay(), checkoutDate.toEpochDay());
     }
 
     @Override
