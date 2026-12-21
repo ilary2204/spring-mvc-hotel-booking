@@ -113,6 +113,15 @@ statically with ESC and at runtime with RAC. ESC also found a real defect in the
 Lombok-generated constructor of `Availability`, which has been fixed.
 See [verification.md](verification.md) for setup, results and lessons learned.
 
+## Microbenchmarking (JMH, JU2JMH, AMBER)
+
+Performance-critical methods (card expiry validation, password hashing, overbooking check)
+are measured with JMH microbenchmarks in `src/jmh/java`, run locally with the `jmh` Maven
+profile. Benchmarking found a regex recompiled on every call in `CardExpiryValidator`
+(now precompiled: 2.4x–5.8x faster). Tests were converted to benchmarks with JU2JMH and
+warm-up was configured dynamically with AMBER.
+See [benchmarking.md](benchmarking.md) for configuration, results and analysis.
+
 ## Screenshots
  
 tbd

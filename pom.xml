@@ -15,6 +15,8 @@
     <description>HotelBookingApp</description>
     <properties>
         <java.version>17</java.version>
+        <!-- Lab 6: con il profilo jmh i "test" compilati sono i benchmark di src/jmh/java -->
+        <test.source.dir>src/test/java</test.source.dir>
     </properties>
     <dependencies>
         <dependency>
@@ -111,6 +113,7 @@
     </dependencies>
 
     <build>
+        <testSourceDirectory>${test.source.dir}</testSourceDirectory>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -223,4 +226,37 @@
         </plugins>
     </build>
 
+    <!-- Lab 6: microbenchmark JMH + AMBER + JU2JMH, solo in locale con -Pjmh (CI e Docker non lo usano) -->
+    <profiles>
+        <profile>
+            <id>jmh</id>
+            <properties>
+                <test.source.dir>src/jmh/java</test.source.dir>
+                <exec.executable>java</exec.executable>
+                <exec.classpathScope>test</exec.classpathScope>
+            </properties>
+            <dependencies>
+                <!-- AMBER: jmh-core esteso, installato in locale con mvn install:install-file -->
+                <dependency>
+                    <groupId>org.openjdk.jmh</groupId>
+                    <artifactId>jmh-core</artifactId>
+                    <version>1.37-extended</version>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.openjdk.jmh</groupId>
+                    <artifactId>jmh-generator-annprocess</artifactId>
+                    <version>1.37</version>
+                    <scope>test</scope>
+                </dependency>
+                <!-- JU2JMH: i benchmark generati usano le API di JUnit 4 -->
+                <dependency>
+                    <groupId>junit</groupId>
+                    <artifactId>junit</artifactId>
+                    <version>4.13.2</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
 </project>
