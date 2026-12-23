@@ -1,6 +1,7 @@
 package edu.sabanciuniv.hotelbookingapp.service.impl;
 
 import edu.sabanciuniv.hotelbookingapp.exception.UsernameAlreadyExistsException;
+import edu.sabanciuniv.hotelbookingapp.util.LogSanitizer;
 import edu.sabanciuniv.hotelbookingapp.model.*;
 import edu.sabanciuniv.hotelbookingapp.model.dto.ResetPasswordDTO;
 import edu.sabanciuniv.hotelbookingapp.model.dto.UserDTO;
@@ -44,7 +45,7 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public User saveUser(UserRegistrationDTO registrationDTO) {
-        log.info("Attempting to save a new user: {}", registrationDTO.getUsername());
+        log.info("Attempting to save a new user: {}", LogSanitizer.sanitize(registrationDTO.getUsername()));
 
         Optional<User> existingUser = Optional.ofNullable(userRepository.findByUsername(registrationDTO.getUsername().trim()));
         if (existingUser.isPresent()) {
@@ -62,7 +63,7 @@ public class UserServiceImpl implements UserService {
         }
 
         User savedUser = userRepository.save(user);
-        log.info("Successfully saved new user: {}", registrationDTO.getUsername());
+        log.info("Successfully saved new user: {}", LogSanitizer.sanitize(registrationDTO.getUsername()));
         return savedUser;
     }
 

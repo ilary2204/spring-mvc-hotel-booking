@@ -1,6 +1,7 @@
 package edu.sabanciuniv.hotelbookingapp.service.impl;
 
 import edu.sabanciuniv.hotelbookingapp.exception.HotelAlreadyExistsException;
+import edu.sabanciuniv.hotelbookingapp.util.LogSanitizer;
 import edu.sabanciuniv.hotelbookingapp.model.*;
 import edu.sabanciuniv.hotelbookingapp.model.dto.*;
 import edu.sabanciuniv.hotelbookingapp.repository.HotelRepository;
@@ -35,7 +36,7 @@ public class HotelServiceImpl implements HotelService {
     @Override
     @Transactional
     public Hotel saveHotel(HotelRegistrationDTO hotelRegistrationDTO) {
-        log.info("Attempting to save a new hotel: {}", hotelRegistrationDTO.toString());
+        log.info("Attempting to save a new hotel: {}", LogSanitizer.sanitize(hotelRegistrationDTO));
 
         Optional<Hotel> existingHotel = hotelRepository.findByName(formatText(hotelRegistrationDTO.getName()));
         if (existingHotel.isPresent()) {

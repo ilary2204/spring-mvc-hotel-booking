@@ -30,8 +30,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
-        // In case CSRF disabling is needed for testing
-        http.csrf(csrf -> csrf.disable());
+        // Protezione CSRF attiva (default di Spring Security): era disabilitata,
+        // segnalata da CodeQL come java/spring-disabled-csrf-protection (gravità alta).
+        // I form Thymeleaf con th:action includono il token in automatico.
 
         http.authorizeHttpRequests((authorize) ->
                         authorize.requestMatchers("/css/**", "/js/**", "/webjars/**", "/img/**").permitAll()

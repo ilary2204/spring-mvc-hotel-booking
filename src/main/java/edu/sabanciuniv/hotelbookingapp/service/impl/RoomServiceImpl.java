@@ -1,6 +1,7 @@
 package edu.sabanciuniv.hotelbookingapp.service.impl;
 
 import edu.sabanciuniv.hotelbookingapp.model.Hotel;
+import edu.sabanciuniv.hotelbookingapp.util.LogSanitizer;
 import edu.sabanciuniv.hotelbookingapp.model.Room;
 import edu.sabanciuniv.hotelbookingapp.model.dto.RoomDTO;
 import edu.sabanciuniv.hotelbookingapp.repository.RoomRepository;
@@ -23,7 +24,7 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     public Room saveRoom(RoomDTO roomDTO, Hotel hotel) {
-        log.info("Attempting to save a new room: {}", roomDTO);
+        log.info("Attempting to save a new room: {}", LogSanitizer.sanitize(roomDTO));
         Room room = mapRoomDtoToRoom(roomDTO, hotel);
         room = roomRepository.save(room);
         log.info("Successfully saved room with ID: {}", room.getId());
@@ -32,7 +33,7 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     public List<Room> saveRooms(List<RoomDTO> roomDTOs, Hotel hotel) {
-        log.info("Attempting to save rooms: {}", roomDTOs);
+        log.info("Attempting to save rooms: {}", LogSanitizer.sanitize(roomDTOs));
         List<Room> rooms = roomDTOs.stream()
                 .map(roomDTO -> saveRoom(roomDTO, hotel)) // save each room
                 .collect(Collectors.toList());
@@ -43,11 +44,6 @@ public class RoomServiceImpl implements RoomService {
     @Override
     public Optional<Room> findRoomById(Long id) {
         return roomRepository.findById(id);
-    }
-
-    @Override
-    public List<Room> findRoomsByHotelId(Long hotelId) {
-        return null;
     }
 
     @Override
@@ -63,18 +59,13 @@ public class RoomServiceImpl implements RoomService {
         existingRoom.setPricePerNight(roomDTO.getPricePerNight());
 
         Room updatedRoom = roomRepository.save(existingRoom);
-        log.info("Successfully updated address with ID: {}", existingRoom.getId());
+        log.info("Successfully updated room with ID: {}", existingRoom.getId());
         return updatedRoom;
     }
 
     @Override
-    public void deleteRoom(Long id) {
-
-    }
-
-    @Override
     public Room mapRoomDtoToRoom(RoomDTO roomDTO, Hotel hotel) {
-        log.debug("Mapping RoomDTO to Room: {}", roomDTO);
+        log.debug("Mapping RoomDTO to Room: {}", LogSanitizer.sanitize(roomDTO));
         Room room = Room.builder()
                 .hotel(hotel)
                 .roomType(roomDTO.getRoomType())

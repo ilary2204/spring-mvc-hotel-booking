@@ -1,6 +1,7 @@
 package edu.sabanciuniv.hotelbookingapp.controller;
 
 import edu.sabanciuniv.hotelbookingapp.exception.UsernameAlreadyExistsException;
+import edu.sabanciuniv.hotelbookingapp.util.LogSanitizer;
 import edu.sabanciuniv.hotelbookingapp.model.enums.RoleType;
 import edu.sabanciuniv.hotelbookingapp.model.dto.UserRegistrationDTO;
 import edu.sabanciuniv.hotelbookingapp.security.RedirectUtil;
@@ -48,7 +49,7 @@ public class AuthController {
 
     @PostMapping("/register/customer")
     public String registerCustomerAccount(@Valid @ModelAttribute("user") UserRegistrationDTO registrationDTO, BindingResult result) {
-        log.info("Attempting to register customer account: {}", registrationDTO.getUsername());
+        log.info("Attempting to register customer account: {}", LogSanitizer.sanitize(registrationDTO.getUsername()));
         registrationDTO.setRoleType(RoleType.CUSTOMER);
         return registerUser(registrationDTO, result, "register-customer", "register/customer");
     }
@@ -63,7 +64,7 @@ public class AuthController {
 
     @PostMapping("/register/manager")
     public String registerManagerAccount(@Valid @ModelAttribute("user") UserRegistrationDTO registrationDTO, BindingResult result) {
-        log.info("Attempting to register manager account: {}", registrationDTO.getUsername());
+        log.info("Attempting to register manager account: {}", LogSanitizer.sanitize(registrationDTO.getUsername()));
         registrationDTO.setRoleType(RoleType.HOTEL_MANAGER);
         return registerUser(registrationDTO, result, "register-manager", "register/manager");
     }
@@ -75,7 +76,7 @@ public class AuthController {
         }
         try {
             userService.saveUser(registrationDTO);
-            log.info("User registration successful: {}", registrationDTO.getUsername());
+            log.info("User registration successful: {}", LogSanitizer.sanitize(registrationDTO.getUsername()));
         } catch (UsernameAlreadyExistsException e) {
             log.error("Registration failed due to username already exists: {}", e.getMessage());
             result.rejectValue("username", "user.exists", e.getMessage());

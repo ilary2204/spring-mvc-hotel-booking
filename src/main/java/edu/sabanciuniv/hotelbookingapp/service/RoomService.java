@@ -15,11 +15,7 @@ public interface RoomService {
 
     Optional<Room> findRoomById(Long id);
 
-    List<Room> findRoomsByHotelId(Long hotelId);
-
     Room updateRoom(RoomDTO roomDTO);
-
-    void deleteRoom(Long id);
 
     Room mapRoomDtoToRoom(RoomDTO roomDTO, Hotel hotel);
 

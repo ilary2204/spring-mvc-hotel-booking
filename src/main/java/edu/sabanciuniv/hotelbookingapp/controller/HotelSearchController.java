@@ -1,6 +1,7 @@
 package edu.sabanciuniv.hotelbookingapp.controller;
 
 import edu.sabanciuniv.hotelbookingapp.model.dto.HotelAvailabilityDTO;
+import edu.sabanciuniv.hotelbookingapp.util.LogSanitizer;
 import edu.sabanciuniv.hotelbookingapp.model.dto.HotelSearchDTO;
 import edu.sabanciuniv.hotelbookingapp.service.HotelSearchService;
 import jakarta.persistence.EntityNotFoundException;
@@ -55,7 +56,7 @@ public class HotelSearchController {
 
             validateCheckinAndCheckoutDates(parsedCheckinDate, parsedCheckoutDate);
 
-            log.info("Searching hotels for city {} between dates {} and {}", city, checkinDate, checkoutDate);
+            log.info("Searching hotels for city {} between dates {} and {}", LogSanitizer.sanitize(city), checkinDate, checkoutDate);
             List<HotelAvailabilityDTO> hotels = hotelSearchService.findAvailableHotelsByCityAndDate(city, parsedCheckinDate, parsedCheckoutDate);
 
             if (hotels.isEmpty()) {

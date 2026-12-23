@@ -64,7 +64,7 @@
                 <!-- Payment Form -->
                 <div class="card mb-2">
                     <div class="card-body">
-                        <form action="/booking/payment" method="post" th:object="${paymentCardDTO}">
+                        <form th:action="@{/booking/payment}" method="post" th:object="${paymentCardDTO}">
                             <div class="form-group mb-3">
                                 <label class="form-label" for="cardholderName">Cardholder Name</label>
                                 <input class="form-control" id="cardholderName" type="text" th:field="*{cardholderName}"

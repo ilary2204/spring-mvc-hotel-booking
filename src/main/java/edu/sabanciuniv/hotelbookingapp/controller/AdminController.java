@@ -56,6 +56,7 @@ public class AdminController {
         if (result.hasErrors()) {
             return "admin/users-edit";
         }
+        userDTO.setId(id); // l'id dell'URL è quello autorevole, non il campo nascosto del form
         try {
             userService.updateUser(userDTO);
         } catch (UsernameAlreadyExistsException e) {
@@ -93,6 +94,7 @@ public class AdminController {
         if (result.hasErrors()) {
             return "admin/hotels-edit";
         }
+        hotelDTO.setId(id); // l'id dell'URL è quello autorevole, non il campo nascosto del form
         try {
             hotelService.updateHotel(hotelDTO);
         } catch (HotelAlreadyExistsException e) {

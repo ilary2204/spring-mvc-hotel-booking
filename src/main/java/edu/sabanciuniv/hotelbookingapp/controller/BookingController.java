@@ -1,6 +1,7 @@
 package edu.sabanciuniv.hotelbookingapp.controller;
 
 import edu.sabanciuniv.hotelbookingapp.model.dto.*;
+import edu.sabanciuniv.hotelbookingapp.util.LogSanitizer;
 import edu.sabanciuniv.hotelbookingapp.service.BookingService;
 import edu.sabanciuniv.hotelbookingapp.service.HotelService;
 import edu.sabanciuniv.hotelbookingapp.service.UserService;
@@ -35,7 +36,7 @@ public class BookingController {
     @PostMapping("/initiate")
     public String initiateBooking(@ModelAttribute BookingInitiationDTO bookingInitiationDTO, HttpSession session) {
         session.setAttribute("bookingInitiationDTO", bookingInitiationDTO);
-        log.debug("BookingInitiationDTO set in session: {}", bookingInitiationDTO);
+        log.debug("BookingInitiationDTO set in session: {}", LogSanitizer.sanitize(bookingInitiationDTO));
         return "redirect:/booking/payment";
     }
 

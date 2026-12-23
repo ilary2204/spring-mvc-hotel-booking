@@ -1,6 +1,7 @@
 package edu.sabanciuniv.hotelbookingapp.service.impl;
 
 import edu.sabanciuniv.hotelbookingapp.model.Hotel;
+import edu.sabanciuniv.hotelbookingapp.util.LogSanitizer;
 import edu.sabanciuniv.hotelbookingapp.model.enums.RoomType;
 import edu.sabanciuniv.hotelbookingapp.model.dto.AddressDTO;
 import edu.sabanciuniv.hotelbookingapp.model.dto.HotelAvailabilityDTO;
@@ -35,7 +36,7 @@ public class HotelSearchServiceImpl implements HotelSearchService {
     public List<HotelAvailabilityDTO> findAvailableHotelsByCityAndDate(String city, LocalDate checkinDate, LocalDate checkoutDate) {
         validateCheckinAndCheckoutDates(checkinDate, checkoutDate);
 
-        log.info("Attempting to find hotels in {} with available rooms from {} to {}", city, checkinDate, checkoutDate);
+        log.info("Attempting to find hotels in {} with available rooms from {} to {}", LogSanitizer.sanitize(city), checkinDate, checkoutDate);
 
         // Number of days between check-in and check-out
         Long numberOfDays = ChronoUnit.DAYS.between(checkinDate, checkoutDate);
