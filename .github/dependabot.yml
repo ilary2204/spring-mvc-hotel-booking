@@ -1,0 +1,63 @@
+version: 2
+
+# Aggiornamenti automatici delle dipendenze (Lab 7).
+# I revisori delle pull request sono assegnati tramite .github/CODEOWNERS
+# (l'opzione "reviewers" di dependabot.yml è stata rimossa da GitHub).
+updates:
+  # Librerie Java del pom.xml
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 10
+    assignees:
+      - "ilary2204"
+    labels:
+      - "dependencies"
+      - "java"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    # Minor e patch insieme in una sola pull request; le major restano separate
+    groups:
+      maven-minor-and-patch:
+        update-types: [ "minor", "patch" ]
+    # Il passaggio a Spring Boot 4 è un cambio major da pianificare a mano
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: [ "version-update:semver-major" ]
+
+  # Action usate nei workflow di .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    assignees:
+      - "ilary2204"
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+
+  # Immagini di base del Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    assignees:
+      - "ilary2204"
+    labels:
+      - "dependencies"
+      - "docker"
+    commit-message:
+      prefix: "docker"
+      include: "scope"
+    # Restiamo su Java 17 (stessa versione del pom.xml): niente salti major delle immagini
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]

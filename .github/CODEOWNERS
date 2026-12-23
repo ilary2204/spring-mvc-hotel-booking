@@ -1,0 +1,3 @@
+# Proprietaria del codice: viene richiesta come revisore su ogni pull request,
+# comprese quelle di Dependabot (sostituisce l'opzione "reviewers" di dependabot.yml).
+* @ilary2204

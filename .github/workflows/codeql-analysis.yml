@@ -1,0 +1,71 @@
+name: CodeQL Analysis
+
+# Analisi statica del codice Java (Lab 7): a ogni push e pull request su main,
+# più una volta a settimana, per applicare le query nuove anche al codice non modificato.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (java)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      # security-and-quality = query di sicurezza estese + query di qualità del codice
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java
+          build-mode: manual
+          queries: security-and-quality
+
+      # Solo compilazione: CodeQL osserva il compilatore, i test e MySQL non servono
+      - name: Build project
+        run: ./mvnw -B clean compile -DskipTests
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:java"
+
+      # Quality gate sul branch main: fallisce se restano avvisi di sicurezza
+      # aperti di gravità alta o critica (sulle pull request lo fa la regola
+      # "Security alert severity level: High or higher" nelle impostazioni).
+      - name: Quality gate - no open high/critical security alerts
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COUNT=$(gh api --paginate \
+            "repos/${{ github.repository }}/code-scanning/alerts?state=open&ref=refs/heads/main&per_page=100" \
+            --jq '.[] | select(.rule.security_severity_level == "high" or .rule.security_severity_level == "critical") | .number' | wc -l)
+          echo "Open high/critical code scanning alerts on main: $COUNT"
+          if [ "$COUNT" -gt 0 ]; then
+            echo "::error::$COUNT open high/critical code scanning alerts"
+            exit 1
+          fi

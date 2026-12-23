@@ -1,0 +1,39 @@
+name: Dependabot Alert Check
+
+# Quality gate sulle dipendenze (Lab 7): fallisce se ci sono avvisi Dependabot APERTI.
+# A mano dalla scheda Actions e una volta a settimana.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  dependabot-alerts:
+    name: Check Dependabot Alerts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      security-events: read
+
+    steps:
+      # Conta solo gli avvisi aperti (state=open), su tutte le pagine dei risultati.
+      # Se il GITHUB_TOKEN non può leggere gli avvisi (403), si usa il secret
+      # DEPENDABOT_ALERTS_TOKEN: token fine-grained con "Dependabot alerts: Read".
+      - name: Check for open Dependabot alerts
+        env:
+          GH_TOKEN: ${{ secrets.DEPENDABOT_ALERTS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          URL="repos/${{ github.repository }}/dependabot/alerts?state=open&per_page=100"
+          ALERTS=$(gh api --paginate "$URL" --jq '.[].number' | wc -l)
+          echo "Open Dependabot alerts: $ALERTS"
+          if [ "$ALERTS" -gt 0 ]; then
+            gh api --paginate "$URL" \
+              --jq '.[] | "\(.security_advisory.severity)\t\(.dependency.package.name)\t\(.security_advisory.summary)"'
+            echo "::error::$ALERTS open Dependabot alerts found"
+            exit 1
+          fi
