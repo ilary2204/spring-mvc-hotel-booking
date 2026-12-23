@@ -56,7 +56,7 @@ public class HotelSearchController {
 
             validateCheckinAndCheckoutDates(parsedCheckinDate, parsedCheckoutDate);
 
-            log.info("Searching hotels for city {} between dates {} and {}", LogSanitizer.sanitize(city), checkinDate, checkoutDate);
+            log.info("Searching hotels for city {} between dates {} and {}", LogSanitizer.sanitize(city), parsedCheckinDate, parsedCheckoutDate);
             List<HotelAvailabilityDTO> hotels = hotelSearchService.findAvailableHotelsByCityAndDate(city, parsedCheckinDate, parsedCheckoutDate);
 
             if (hotels.isEmpty()) {
