@@ -74,13 +74,16 @@ jobs:
           -Dsonar.organization=ilary2204
           -Dsonar.projectKey=ilary2204_spring-mvc-hotel-booking
 
-      # Lab 8: vulnerabilita' delle dipendenze risolte da Maven (fallisce da "high" in su)
+      # Lab 8: vulnerabilita' delle dipendenze risolte da Maven (fallisce da "high" in su).
+      # Si installa la Snyk CLI sul runner: l'action Docker snyk/actions/maven* riceve il
+      # JAVA_HOME del runner (setup-java), che dentro il container non esiste.
+      - name: Set up Snyk CLI
+        uses: snyk/actions/setup@master
+
       - name: Snyk Vulnerability Scan
-        uses: snyk/actions/maven-3-jdk-17@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          args: --severity-threshold=high
+        run: snyk test --severity-threshold=high
 
       - name: Upload test reports
         if: always()
