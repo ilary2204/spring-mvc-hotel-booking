@@ -20,6 +20,7 @@
         <!-- Lab 7: versioni corrette per gli avvisi Dependabot rimasti con Spring Boot 3.5.16 -->
         <tomcat.version>10.1.61</tomcat.version>
         <jackson-bom.version>2.21.8</jackson-bom.version>
+        <thymeleaf.version>3.1.6.RELEASE</thymeleaf.version>
     </properties>
 
 

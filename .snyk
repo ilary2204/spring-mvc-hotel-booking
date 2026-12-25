@@ -1,0 +1,158 @@
+# Snyk policy (Lab 8): rischio accettato per le vulnerabilita' che si correggono solo
+# con Spring Boot 4 / Spring Framework 7 / Tomcat 11. Scadenza: 90 giorni, poi Snyk le
+# segnala di nuovo. Thymeleaf e' corretto nel pom.xml (3.1.6.RELEASE), non ignorato.
+version: v1.25.0
+ignore:
+  SNYK-JAVA-CHQOSLOGBACK-17675439:  # HIGH Expression Injection - ch.qos.logback:logback-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-COMFASTERXMLJACKSONCORE-24426171:  # HIGH Inefficient Algorithmic Complexity - com.fasterxml.jackson.core:jackson-databind
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634290:  # HIGH Use of Cache Containing Sensitive Information - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634305:  # HIGH Missing Release of Resource after Effective Lifetime - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634308:  # HIGH Insertion of Sensitive Information into Externally-Accessible File or Directory - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634321:  # HIGH Missing Release of Memory after Effective Lifetime - org.apache.tomcat.embed:tomcat-embed-websocket
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634329:  # HIGH Allocation of Resources Without Limits or Throttling - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634333:  # HIGH Allocation of Resources Without Limits or Throttling - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634345:  # HIGH Improper Neutralization - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634347:  # HIGH Denial of Service (DoS) - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634349:  # HIGH Missing Release of Resource after Effective Lifetime - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634364:  # HIGH Missing Release of Memory after Effective Lifetime - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634369:  # HIGH Inefficient Algorithmic Complexity - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634371:  # HIGH Missing Release of Memory after Effective Lifetime - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634375:  # HIGH Missing Release of Memory after Effective Lifetime - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634379:  # HIGH Authentication Bypass Using an Alternate Path or Channel - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGGLASSFISHJAXB-20883142:  # HIGH XML External Entity (XXE) Injection - org.glassfish.jaxb:jaxb-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-19267072:  # HIGH Allocation of Resources Without Limits or Throttling - org.springframework:spring-beans
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-19267073:  # HIGH Allocation of Resources Without Limits or Throttling - org.springframework:spring-expression
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-19267075:  # HIGH Allocation of Resources Without Limits or Throttling - org.springframework:spring-expression
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-19267077:  # HIGH Allocation of Resources Without Limits or Throttling - org.springframework:spring-web
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-19267078:  # HIGH Cross-site Scripting (XSS) - org.springframework:spring-web
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-19267079:  # HIGH Sensitive Cookie in HTTPS Session Without "Secure" Attribute - org.springframework:spring-web
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-22727152:  # HIGH Improper Cleanup on Thrown Exception - org.springframework:spring-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-22727191:  # HIGH Incorrect Behavior Order: Validate Before Canonicalize - org.springframework:spring-beans
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-22727208:  # HIGH Allocation of Resources Without Limits or Throttling - org.springframework:spring-web
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-24583436:  # HIGH Denial of Service (DoS) - org.springframework:spring-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-24583437:  # HIGH Denial of Service (DoS) - org.springframework:spring-web
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-24583710:  # HIGH Denial of Service (DoS) - org.springframework:spring-webmvc
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-24583715:  # HIGH Denial of Service (DoS) - org.springframework:spring-context
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-24583723:  # HIGH Denial of Service (DoS) - org.springframework:spring-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORKSECURITY-19267391:  # HIGH Generation of Predictable IV with CBC Mode - org.springframework.security:spring-security-crypto
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORKSECURITY-19267441:  # HIGH Timing Attack - org.springframework.security:spring-security-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634302:  # CRITICAL Incorrect Implementation of Authentication Algorithm - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGAPACHETOMCATEMBED-24634383:  # CRITICAL Reliance on Obfuscation or Encryption of Security-Relevant Inputs without Integrity Checking - org.apache.tomcat.embed:tomcat-embed-core
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORK-19267098:  # CRITICAL Arbitrary Code Injection - org.springframework:spring-webmvc
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORKBOOT-22756768:  # CRITICAL Use of Non-Canonical URL Paths for Authorization Decisions - org.springframework.boot:spring-boot-autoconfigure
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+  SNYK-JAVA-ORGSPRINGFRAMEWORKSECURITY-22729313:  # CRITICAL Eval Injection - org.springframework.security:spring-security-web
+    - '*':
+        reason: Fix available only in Spring Boot 4 (Spring Framework 7, Tomcat 11); accepted until the planned migration.
+        expires: 2027-03-25T00:00:00.000Z
+patch: {}
