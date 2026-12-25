@@ -122,6 +122,14 @@ profile. Benchmarking found a regex recompiled on every call in `CardExpiryValid
 warm-up was configured dynamically with AMBER.
 See [benchmarking.md](benchmarking.md) for configuration, results and analysis.
 
+## Code Security Analysis (CodeQL, Secret Scanning, Dependabot)
+
+Security is checked on every push with CodeQL (with a quality gate on high/critical
+alerts), Secret Scanning with push protection, and Dependabot with automatic dependency
+submission. All 24 code scanning alerts and 133 Dependabot alerts were fixed or justified.
+See [security.md](security.md) for configuration, policy and metrics.
+
+
 ## Screenshots
  
 tbd

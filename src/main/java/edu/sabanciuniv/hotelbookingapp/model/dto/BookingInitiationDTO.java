@@ -5,6 +5,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serial;
+import java.io.Serializable;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -14,7 +17,11 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class BookingInitiationDTO {
+public class BookingInitiationDTO implements Serializable {
+
+    // Lab 8 (SonarQube java:S1948): l'oggetto e' salvato nella sessione HTTP
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private long hotelId;
     private LocalDate checkinDate;
