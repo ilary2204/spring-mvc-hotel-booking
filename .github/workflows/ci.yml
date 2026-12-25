@@ -64,7 +64,8 @@ jobs:
       - name: Build, test and coverage quality gate
         run: ./mvnw -B clean verify
 
-      # Lab 8: qualita' del codice con SonarScanner for Maven (riusa classi e report JaCoCo)
+      # Lab 8: qualita' del codice con SonarScanner for Maven (riusa classi e report JaCoCo);
+      # qualitygate.wait fa fallire lo step se il Quality Gate di SonarQube Cloud fallisce
       - name: SonarQube Cloud Scan
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -73,6 +74,7 @@ jobs:
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.organization=ilary2204
           -Dsonar.projectKey=ilary2204_spring-mvc-hotel-booking
+          -Dsonar.qualitygate.wait=true
 
       # Lab 8: vulnerabilita' delle dipendenze risolte da Maven (fallisce da "high" in su).
       # Si installa la Snyk CLI sul runner: l'action Docker snyk/actions/maven* riceve il

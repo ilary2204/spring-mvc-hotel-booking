@@ -130,6 +130,12 @@ submission. All 24 code scanning alerts and 133 Dependabot alerts were fixed or 
 See [security.md](security.md) for configuration, policy and metrics.
 
 
+## Secret Scanning, Vulnerability Management and Code Quality (GitGuardian, Snyk, SonarQube Cloud)
+
+Every push runs GitGuardian secret scanning, Snyk dependency scanning (high severity threshold)
+and SonarQube Cloud analysis with a blocking Quality Gate. Findings, fixes, accepted risks
+and quality metrics are described in [Security_and_Quality.md](Security_and_Quality.md).
+
 ## Screenshots
  
 tbd
